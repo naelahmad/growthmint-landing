@@ -1,0 +1,13 @@
+# Local/reference material that is not part of the deployed site
+تصميم مقترح لمحمد العديني.png
+growthmint-landing-page.html
+project.zip
+*.bak
+*.mangled.bak
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
