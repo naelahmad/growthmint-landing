@@ -197,6 +197,51 @@ faqButtons.forEach((button) => {
   });
 });
 
+/* ---------- Service details dialogs ---------- */
+const serviceDialogs = [...document.querySelectorAll("dialog.service-dialog")];
+
+const syncDialogScroll = () => {
+  document.body.classList.toggle("dialog-open", serviceDialogs.some((dialog) => dialog.open));
+};
+
+const closeDialog = (dialog) => {
+  if (typeof dialog.close === "function") dialog.close();
+  else {
+    dialog.removeAttribute("open");
+    syncDialogScroll();
+  }
+};
+
+document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {
+  trigger.addEventListener("click", () => {
+    const dialog = document.getElementById(trigger.dataset.dialogOpen);
+    if (!dialog) return;
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    syncDialogScroll();
+  });
+});
+
+serviceDialogs.forEach((dialog) => {
+  dialog.querySelectorAll("[data-dialog-close]").forEach((button) => {
+    button.addEventListener("click", () => closeDialog(dialog));
+  });
+
+  // A click on the backdrop (outside the dialog box itself) closes it.
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    const inside =
+      event.clientX >= rect.left &&
+      event.clientX <= rect.right &&
+      event.clientY >= rect.top &&
+      event.clientY <= rect.bottom;
+    if (!inside) closeDialog(dialog);
+  });
+
+  dialog.addEventListener("close", syncDialogScroll);
+});
+
 /* ---------- Reveal on scroll ---------- */
 const revealItems = [...document.querySelectorAll(".reveal")];
 

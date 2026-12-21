@@ -7,7 +7,6 @@
 | `hero-laptop.webp` | https://images.unsplash.com/photo-1531297484001-80022131f5a1 |
 | `service-social.webp` | https://images.unsplash.com/photo-1563986768609-322da13575f3 |
 | `service-content.webp` | https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d |
-| `service-sales.webp` | https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d |
 | `result-sales.webp` | https://images.unsplash.com/photo-1551288049-bebda4e38f71 |
 | `result-visitors.webp` | https://images.unsplash.com/photo-1441986300917-64674bd600d8 |
 | `result-followers.webp` | https://images.unsplash.com/photo-1460925895917-afdab827c52f |

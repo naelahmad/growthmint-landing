@@ -400,6 +400,20 @@ body.menu-open .nav-scrim {
   color: #17120a;
 }
 
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: #ded7cb;
+  padding: 0 20px;
+}
+
+.btn-ghost:hover {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
 /* ============================= Hero ============================= */
 
 .hero {
@@ -865,7 +879,7 @@ body.menu-open .nav-scrim {
 .service-card {
   position: relative;
   display: flex;
-  flex: 0 0 calc((100% - 72px) / 5);
+  flex: 0 0 calc((100% - 36px) / 3);
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
@@ -891,7 +905,7 @@ body.menu-open .nav-scrim {
 
 .service-media {
   position: relative;
-  height: 158px;
+  height: 236px;
   overflow: hidden;
   background: #0b0a08;
 }
@@ -900,13 +914,13 @@ body.menu-open .nav-scrim {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.72) contrast(1.06) brightness(0.86);
+  filter: saturate(0.5) contrast(1.08) brightness(0.74);
   transition: transform 0.7s var(--ease), filter 0.4s ease;
 }
 
 .service-card:hover .service-media img {
   transform: scale(1.06);
-  filter: saturate(0.86) contrast(1.06) brightness(0.92);
+  filter: saturate(0.72) contrast(1.08) brightness(0.86);
 }
 
 .service-media::after {
@@ -922,15 +936,15 @@ body.menu-open .nav-scrim {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 16px 18px;
+  gap: 10px;
+  padding: 22px 24px 24px;
 }
 
 .service-icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(228, 178, 101, 0.2);
   border-radius: 12px;
   background: rgba(228, 178, 101, 0.09);
@@ -943,28 +957,43 @@ body.menu-open .nav-scrim {
 }
 
 .service-body h3 {
-  font-size: 1.02rem;
+  font-size: 1.22rem;
   font-weight: 700;
   line-height: 1.4;
   color: #f5f0e6;
 }
 
 .service-body p {
-  min-height: 40px;
   color: var(--muted);
-  font-size: 0.79rem;
-  line-height: 1.7;
+  font-size: 0.9rem;
+  line-height: 1.8;
 }
 
-.service-body .btn {
+.service-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
   margin-top: auto;
+  padding-top: 6px;
+}
+
+.service-actions .btn {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 10px;
+  font-size: 0.8rem;
+}
+
+.service-actions .btn .icon {
+  width: 17px;
+  height: 17px;
 }
 
 .service-art {
   position: relative;
   display: grid;
   place-items: center;
-  height: 158px;
+  height: 236px;
   overflow: hidden;
   background:
     radial-gradient(70% 85% at 50% 105%, rgba(228, 178, 101, 0.18), transparent 70%),
@@ -1019,11 +1048,11 @@ body.menu-open .nav-scrim {
   transition: transform 0.9s var(--ease);
 }
 
-.service-card:nth-child(3) .chart-art > i:nth-child(2) { transition-delay: 0.06s; }
-.service-card:nth-child(3) .chart-art > i:nth-child(3) { transition-delay: 0.12s; }
-.service-card:nth-child(3) .chart-art > i:nth-child(4) { transition-delay: 0.18s; }
-.service-card:nth-child(3) .chart-art > i:nth-child(5) { transition-delay: 0.24s; }
-.service-card:nth-child(3) .chart-art > i:nth-child(6) { transition-delay: 0.3s; }
+.service-card:nth-child(2) .chart-art > i:nth-child(2) { transition-delay: 0.06s; }
+.service-card:nth-child(2) .chart-art > i:nth-child(3) { transition-delay: 0.12s; }
+.service-card:nth-child(2) .chart-art > i:nth-child(4) { transition-delay: 0.18s; }
+.service-card:nth-child(2) .chart-art > i:nth-child(5) { transition-delay: 0.24s; }
+.service-card:nth-child(2) .chart-art > i:nth-child(6) { transition-delay: 0.3s; }
 
 .service-card.is-visible .chart-art > i {
   transform: scaleY(1);
@@ -1038,18 +1067,287 @@ body.menu-open .nav-scrim {
   filter: drop-shadow(0 0 8px rgba(247, 220, 168, 0.3));
 }
 
-.megaphone {
-  position: relative;
-  z-index: 2;
-  width: 76%;
-  max-width: 210px;
-  filter: drop-shadow(0 0 18px rgba(228, 178, 101, 0.28));
-  transform: rotate(-4deg);
-  transition: transform 0.4s var(--ease);
+/* ========================= Service dialogs ========================= */
+
+body.dialog-open {
+  overflow: hidden;
 }
 
-.service-card:hover .megaphone {
-  transform: rotate(0deg) scale(1.04);
+.service-dialog {
+  width: min(640px, calc(100vw - 28px));
+  max-height: min(92dvh, 840px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: #e8e2d7;
+  background: linear-gradient(170deg, #18130d, #0d0b09 52%, #0b0a08);
+  border: 1px solid rgba(228, 178, 101, 0.34);
+  border-radius: 24px;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72), 0 0 70px rgba(228, 178, 101, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.service-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialog-in 0.36s var(--ease) both;
+}
+
+.service-dialog::backdrop {
+  background: rgba(4, 4, 3, 0.78);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: backdrop-in 0.3s ease both;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.service-dialog-shell {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(228, 178, 101, 0.4) transparent;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(10, 9, 8, 0.6);
+  color: #f6efe2;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease,
+    transform 0.3s var(--ease);
+}
+
+.dialog-close .icon {
+  width: 18px;
+  height: 18px;
+  transform: rotate(45deg);
+}
+
+.dialog-close:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1a1308;
+  transform: rotate(90deg);
+}
+
+.dialog-media {
+  position: relative;
+  height: clamp(140px, 21dvh, 186px);
+  overflow: hidden;
+  background: #0b0a08;
+  border-bottom: 1px solid rgba(228, 178, 101, 0.16);
+}
+
+.dialog-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.66) contrast(1.06) brightness(0.8);
+}
+
+.dialog-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 90% at 12% 0%, rgba(228, 178, 101, 0.2), transparent 60%),
+    linear-gradient(180deg, rgba(10, 9, 8, 0.06) 30%, rgba(13, 11, 9, 0.94) 100%);
+}
+
+.dialog-media--art {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(70% 100% at 50% 110%, rgba(228, 178, 101, 0.22), transparent 70%),
+    linear-gradient(160deg, #1b150e, #0b0a08);
+}
+
+.dialog-media--art::after {
+  content: none;
+}
+
+.dialog-media .service-art {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.dialog-media .chart-art {
+  width: 54%;
+  max-width: 290px;
+  height: 70%;
+}
+
+.dialog-media .chart-art > i {
+  transform: scaleY(1);
+}
+
+.dialog-media .chart-line {
+  inset: -10px -4px auto;
+}
+
+.dialog-body {
+  padding: 22px 30px 26px;
+}
+
+.dialog-body .section-kicker {
+  font-size: 0.74rem;
+}
+
+.dialog-body h3 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.4;
+  color: #fbf7ef;
+}
+
+.dialog-lead {
+  margin-bottom: 8px;
+  color: var(--gold-light);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.85;
+}
+
+.dialog-body > p:not(.dialog-lead):not(.dialog-note) {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.9;
+}
+
+.dialog-body h4 {
+  margin: 18px 0 10px;
+  color: #f5f0e6;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.dialog-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dialog-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #d7d0c4;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.dialog-list .icon {
+  width: 19px;
+  height: 19px;
+  margin-top: 5px;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(228, 178, 101, 0.14);
+  color: var(--gold);
+}
+
+.dialog-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 16px;
+  padding: 12px 15px;
+  border: 1px dashed rgba(228, 178, 101, 0.32);
+  border-radius: 14px;
+  background: rgba(228, 178, 101, 0.06);
+  color: #cfc8bb;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.dialog-note .icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  color: var(--gold);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.dialog-actions .btn-gold {
+  flex: 1 1 220px;
+}
+
+.dialog-actions .btn {
+  min-height: 48px;
+}
+
+@media (max-width: 560px) {
+  .service-dialog {
+    width: calc(100vw - 20px);
+    max-height: 90dvh;
+    border-radius: 20px;
+  }
+
+  .dialog-media {
+    height: 150px;
+  }
+
+  .dialog-body {
+    padding: 22px 18px 24px;
+  }
+
+  .dialog-actions .btn-gold,
+  .dialog-actions .btn-ghost {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-dialog[open],
+  .service-dialog::backdrop {
+    animation: none;
+  }
+
+  .dialog-close {
+    transition: none;
+  }
 }
 
 /* ============================ Results ============================ */
@@ -1752,6 +2050,24 @@ body.menu-open .nav-scrim {
     flex-basis: calc((100% - 36px) / 3);
   }
 
+  .service-media,
+  .service-art {
+    height: 200px;
+  }
+
+  .service-body {
+    gap: 8px;
+    padding: 18px 18px 20px;
+  }
+
+  .service-body h3 {
+    font-size: 1.08rem;
+  }
+
+  .service-body p {
+    font-size: 0.84rem;
+  }
+
   .result-card {
     flex-basis: calc((100% - 36px) / 3);
   }
@@ -2049,6 +2365,24 @@ body.menu-open .nav-scrim {
 
   .service-card {
     flex-basis: 82%;
+  }
+
+  .service-body {
+    gap: 7px;
+    padding: 16px 16px 18px;
+  }
+
+  .service-body h3 {
+    font-size: 1.06rem;
+  }
+
+  .service-body p {
+    font-size: 0.82rem;
+  }
+
+  .service-body .btn {
+    min-height: 42px;
+    font-size: 0.8rem;
   }
 
   .result-card {
