@@ -3,18 +3,20 @@
    ========================================================= */
 
 const SITE = {
-  whatsapp: "970000000000",
+  // WhatsApp click-to-chat short link; each button appends &text=<its message>.
+  whatsappUrl:
+    "https://api.whatsapp.com/message/EQQGGSGTJUFJO1?autoload=1&app_absent=0",
   defaultMessage: "مرحباً GrowthMint، أرغب بالاستفسار عن خدماتكم."
 };
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- WhatsApp links: one place to edit the number ---------- */
+/* ---------- WhatsApp links: one place to edit the link ---------- */
 document.querySelectorAll("[data-wa]").forEach((link) => {
   const message = link.getAttribute("data-wa") || SITE.defaultMessage;
   link.setAttribute(
     "href",
-    `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`
+    `${SITE.whatsappUrl}&text=${encodeURIComponent(message)}`
   );
   link.setAttribute("target", "_blank");
   link.setAttribute("rel", "noopener");

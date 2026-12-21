@@ -30,16 +30,17 @@ growthmint-landing-page.html  النسخة الأولى (محفوظة كما ه�
 
 ### 1) رقم واتساب
 
-كل روابط واتساب تُبنى من متغيّر واحد في `assets/js/main.js`:
+كل روابط واتساب تُبنى من رابط واحد في `assets/js/main.js`:
 
 ```js
 const SITE = {
-  whatsapp: "970000000000", // ← ضع رقمك هنا بدون + أو مسافات
-  ...
+  whatsappUrl:
+    "https://api.whatsapp.com/message/EQQGGSGTJUFJO1?autoload=1&app_absent=0",
+  defaultMessage: "مرحباً GrowthMint، أرغب بالاستفسار عن خدماتكم."
 };
 ```
 
-الروابط الاحتياطية داخل `index.html` تحتوي أيضاً على الرقم `970000000000`، لذا استبدله فيها عند الحاجة (بحث واستبدال).
+يُضاف تلقائياً `&text=<الرسالة>` لكل رابط حسب رسالة الزر (`data-wa`). لتغيير الرابط، استبدل `whatsappUrl` هنا ثم استبدل الروابط الاحتياطية داخل `index.html` (نفس الرابط + `&amp;text=...` لكل زر، للعمل حتى بدون JavaScript).
 
 ### 2) الصور
 
